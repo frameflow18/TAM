@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAM - Telegram Accounts Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#050505;
+    color:#ffffff;
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.about-container{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:20px;
+}
+
+.about-btn{
+    background:#111;
+    color:#fff;
+    border:1px solid #2563eb;
+    padding:8px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.9rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+.about-btn:hover{
+    background:#2563eb;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.logo{
+    font-size:5rem;
+    font-weight:900;
+    letter-spacing:6px;
+    color:#ffffff;
+}
+
+.subtitle{
+    color:#9ca3af;
+    font-size:1.15rem;
+    margin-top:10px;
+}
+
+.telegram-banner{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.telegram-banner span{
+    color:#d1d5db;
+    font-size:1rem;
+}
+
+.telegram-banner a{
+    text-decoration:none;
+    background:#2563eb;
+    color:#fff;
+    padding:12px 24px;
+    border-radius:14px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.telegram-banner a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px rgba(37,99,235,.6);
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:30px;
+    margin-bottom:25px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    border-color:#2563eb;
+}
+
+.section-title{
+    font-size:1.5rem;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.country-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.country-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.country-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px rgba(37,99,235,.5);
+}
+
+.payment-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.payment-box{
+    background:#0d0d0d;
+    border:1px solid #1f2937;
+    border-radius:18px;
+    padding:20px;
+}
+
+.payment-box h3{
+    color:#3b82f6;
+    margin-bottom:15px;
+}
+
+.payment-box ul{
+    list-style:none;
+}
+
+.payment-box li{
+    padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    color:#d1d5db;
+}
+
+.payment-box li:last-child{
+    border-bottom:none;
+}
+
+.cta{
+    text-align:center;
+    margin-top:35px;
+}
+
+.cta-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:18px 40px;
+    border-radius:15px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cta-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 35px rgba(37,99,235,.6);
+}
+
+.footer{
+    text-align:center;
+    color:#6b7280;
+    margin-top:50px;
+    font-size:0.9rem;
+}
+
+.about-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.85);
+    z-index:9999;
+}
+
+.about-content{
+    background:#0f0f0f;
+    border:1px solid #2563eb;
+    border-radius:20px;
+    max-width:700px;
+    width:90%;
+    margin:80px auto;
+    padding:30px;
+    color:#d1d5db;
+}
+
+.about-content h2{
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.close-btn{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+    color:#fff;
+}
+
+@media(max-width:768px){
+    .logo{
+        font-size:3.5rem;
+    }
+
+    .telegram-banner{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="about-container">
+        <button class="about-btn" onclick="openAbout()">About Us</button>
+    </div>
+
+    <div class="header">
+        <div class="logo">TAM</div>
+
+        <div class="subtitle">
+            Telegram Accounts Market
+        </div>
+
+        <div class="telegram-banner">
+            <span>To buy join our Telegram channel</span>
+
+            <a href="https://t.me/temp_numberz" target="_blank">
+                Join Channel
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <div class="section-title">
+            Available Numbers
+        </div>
+
+        <div class="country-grid">
+            <button class="country-btn">🇧🇩 Bangladesh</button>
+            <button class="country-btn">🇬🇧 United Kingdom</button>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="section-title">
+            Payment Methods
+        </div>
+
+        <div class="payment-grid">
+
+            <div class="payment-box">
+                <h3>🇮🇳 India</h3>
+                <ul>
+                    <li>UPI</li>
+                </ul>
+            </div>
+
+            <div class="payment-box">
+                <h3>🇧🇩 Bangladesh</h3>
+                <ul>
+                    <li>Bkash</li>
+                    <li>Nagad</li>
+                    <li>Upay</li>
+                </ul>
+            </div>
+
+            <div class="payment-box">
+                <h3>🌍 International</h3>
+                <ul>
+                    <li>USDT</li>
+                    <li>Ethereum</li>
+                    <li>Bitcoin (BTC)</li>
+                    <li>BNB Chain</li>
+                    <li>Doge Coin</li>
+                    <li>LiteCoin</li>
+                    <li>USDC</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cta">
+        <button class="cta-btn">
+            Browse Numbers
+        </button>
+    </div>
+
+    <div class="footer">
+        © 2026 TAM • Telegram Accounts Market
+    </div>
+
+</div>
+
+<div class="about-modal" id="aboutModal">
+    <div class="about-content">
+        <span class="close-btn" onclick="closeAbout()">&times;</span>
+
+        <h2>About TAM</h2>
+
+        <p>
+            TAM is an unofficial Telegram number market where you can buy numbers cheaply.
+            We have no bad intentions. We are here to do business and that is our main goal.
+            If anyone uses these for dishonest purposes, we will not be responsible for that.
+            Thank you for understanding.
+        </p>
+
+        <br><br>
+
+        <h3>Business Contacts (TG)</h3>
+
+        <br>
+
+        <p><strong>Bangladesh:</strong> @avgsense</p>
+        <p><strong>India:</strong> @Mr_Max_Paynee</p>
+    </div>
+</div>
+
+<script>
+function openAbout(){
+    document.getElementById("aboutModal").style.display = "block";
+}
+
+function closeAbout(){
+    document.getElementById("aboutModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById("aboutModal");
+    if(event.target == modal){
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
